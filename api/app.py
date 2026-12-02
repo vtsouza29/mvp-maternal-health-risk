@@ -11,7 +11,8 @@ app = FastAPI(
     version="1.0.0",
     description="Classifica gestantes como alto risco ou não, a partir de sinais vitais, com um modelo SVM embarcado.",
 )
-# shortcut: libera qualquer origem para o front-end abrir via file:// no MVP; em produção, restringir ao domínio do front-end.
+# Atalho do MVP: libera qualquer origem para o front-end abrir via file://.
+# Em produção, restringir ao domínio do front-end.
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST"], allow_headers=["*"])
 
 modelo = Modelo()

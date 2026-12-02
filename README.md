@@ -1,6 +1,6 @@
 # MVP — Triagem de Risco Materno
 
-MVP da disciplina **Engenharia de Sistemas de Software Inteligentes** (Pós-graduação em Engenharia de Software — PUC-Rio).
+MVP da sprint **Qualidade de Software, Segurança e Sistemas Inteligentes** (Pós-graduação em Engenharia de Software — PUC-Rio).
 
 Um modelo de Machine Learning classifica gestantes como **alto risco** ou **não alto risco** a partir de seis sinais
 vitais de uma consulta de rotina. O modelo é servido de forma embarcada por uma API FastAPI e consumido por um
@@ -9,6 +9,20 @@ front-end em HTML, CSS e JavaScript.
 - **Dataset:** [Maternal Health Risk — UCI](https://archive.ics.uci.edu/dataset/863/maternal+health+risk)
 - **Notebook no Colab:** [abrir no Google Colab](https://colab.research.google.com/github/vtsouza29/mvp-maternal-health-risk/blob/main/notebook/MVP_Risco_Materno.ipynb)
 - **Vídeo de apresentação:** _link do vídeo_
+
+## Onde está cada requisito
+
+| Requisito do MVP | Onde encontrar |
+|---|---|
+| Dataset carregado por URL | `notebook/` seção 3 (lê `data/maternal_health_risk.csv` pela URL *raw* do GitHub) |
+| Holdout, normalização e padronização | `notebook/` seções 7 e 8 (`train_test_split` estratificado; `MinMaxScaler` e `StandardScaler` dentro de `Pipeline`) |
+| KNN, Árvore, Naive Bayes e SVM com validação cruzada | `notebook/` seção 8 (10 folds estratificados) |
+| Otimização de hiperparâmetros | `notebook/` seção 9 (`GridSearchCV`) |
+| Avaliação, comparação e exportação do modelo | `notebook/` seções 10 e 11 |
+| Análise dos resultados e conclusão | `notebook/` seções 14 e 15 |
+| Aplicação full stack com o modelo embarcado | `api/` (FastAPI) e `front/` (HTML/CSS/JS) |
+| Teste automatizado de desempenho (PyTest) | `api/tests/test_modelo.py` |
+| Reflexão sobre desenvolvimento de software seguro | `notebook/` seção 13 e a seção [Segurança e privacidade](#segurança-e-privacidade) abaixo |
 
 ## Estrutura
 

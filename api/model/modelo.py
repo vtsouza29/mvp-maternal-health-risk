@@ -12,7 +12,8 @@ class Modelo:
     """Encapsula o pipeline de Machine Learning exportado pelo notebook."""
 
     def __init__(self, caminho: Path = CAMINHO_MODELO_PADRAO):
-        # pickle executa código ao carregar: só carregamos o arquivo versionado no repositório, nunca um enviado por usuários.
+        # pickle executa código ao carregar: só carregamos o arquivo versionado no repositório,
+        # nunca um arquivo enviado por usuários.
         with open(caminho, "rb") as arquivo:
             self._pipeline = pickle.load(arquivo)
 

@@ -1,3 +1,5 @@
+from http import HTTPStatus
+
 from fastapi.testclient import TestClient
 
 from app import app
@@ -17,11 +19,11 @@ GESTANTE_ALTO_RISCO = {
 def test_predicao_retorna_classificacao():
     resposta = cliente.post("/predicao", json=GESTANTE_ALTO_RISCO)
 
-    assert resposta.status_code == 200
+    assert resposta.status_code == HTTPStatus.OK
     assert resposta.json() == {"alto_risco": True, "classificacao": "Alto risco"}
 
 
 def test_predicao_rejeita_valor_fora_da_faixa_fisiologica():
     resposta = cliente.post("/predicao", json={**GESTANTE_ALTO_RISCO, "frequencia_cardiaca": 7})
 
-    assert resposta.status_code == 422
+    assert resposta.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
