@@ -1,5 +1,7 @@
 # MVP — Triagem de Risco Materno
 
+O vídeo apresentando pode ser visto em: https://youtu.be/V7WQ9zPy2ek 
+
 MVP da sprint **Qualidade de Software, Segurança e Sistemas Inteligentes** (Pós-graduação em Engenharia de Software — PUC-Rio).
 
 Um modelo de Machine Learning classifica gestantes como **alto risco** ou **não alto risco** a partir de seis sinais
